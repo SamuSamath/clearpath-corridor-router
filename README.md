@@ -1,5 +1,14 @@
 # ClearPath Corridor Router (Condense Transform)
 
+Architecture: see [ARCHITECTURE.md](./ARCHITECTURE.md) (service level) and the [system architecture](https://github.com/SamuSamath/ClearPath/blob/main/ARCHITECTURE.md) (dual-plane design, Condense deployment matrix, topic contract).
+
+```mermaid
+flowchart LR
+  SIM[Simulator - Input Connector] --> K[(Kafka topics)] --> RT[Router - Transform] --> K
+  K --> GW[Gateway - Output Connector] --> UI[ClearPath UI on Vercel]
+  UI -->|REST control| GW --> SIM
+```
+
 Phase 2 of the ClearPath pipeline. This service is a **Condense custom transform**: it consumes the simulator's three state topics, decides which road users and junctions need an emergency alert, and publishes `RoutedAlert` messages. It runs inside Condense and can also run locally next to `clearpath-corridor-simulator` (router on `PORT=8081`, simulator on `8080`).
 
 ## Scope and disclaimers
